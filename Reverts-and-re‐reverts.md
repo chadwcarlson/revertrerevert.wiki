@@ -1,3 +1,5 @@
+This wiki provides some explanation for the dummy code in this repo (https://github.com/chadwcarlson/revertrerevert).
+
 > [!NOTE]
 > You can view the full commit history [here](https://github.com/chadwcarlson/revertrerevert/commits/master/).
 > If you want to replicate these steps, the original state of the repo is on the [`reset` branch](https://github.com/chadwcarlson/revertrerevert/tree/reset).
