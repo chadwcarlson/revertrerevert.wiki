@@ -1,5 +1,6 @@
 > [!NOTE]
 > You can view the full commit history [here](https://github.com/chadwcarlson/revertrerevert/commits/master/).
+> If you want to replicate these steps, the original state of the repo is on the [`reset` branch](https://github.com/chadwcarlson/revertrerevert/tree/reset).
 
 Here's a simple demonstration for what we've seen in our documentation.
 
