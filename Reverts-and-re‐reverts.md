@@ -274,6 +274,6 @@ From what we've gone through so far
 
 Ori's current example is only slightly different. That is, he's creating a revert-revert PR and the revert PR at the same time before the revert PR is merged.
 
-- You opened [#3560](https://github.com/platformsh/platformsh-docs/pull/3590) to document simplified relationships
-- Ori opened [#3664](https://github.com/platformsh/platformsh-docs/pull/3664) to revert that PR.
-- Ori simultaneously opened [#3665](https://github.com/platformsh/platformsh-docs/pull/3665) to revert #3664 even before its been merged. 
+- You opened [#3560](https://github.com/platformsh/platformsh-docs/pull/3590) to document simplified relationships. This resulted in the merge commit [`42b8984`](https://github.com/platformsh/platformsh-docs/commit/42b8984a427c5c3c044883675081bd1f23e02f61).
+- Ori opened [#3664](https://github.com/platformsh/platformsh-docs/pull/3664) to revert that PR (reverting merge commit `42b8984`)
+- Ori simultaneously opened [#3665](https://github.com/platformsh/platformsh-docs/pull/3665) to revert #3664 even before its been merged. Looking at the [commits](https://github.com/platformsh/platformsh-docs/pull/3665/commits), this PR effectively re-creates a rebase merge request for the anticipated revert (i.e. it contains his un-merged revert commit AND the original simplified relationship commit it reverts).
