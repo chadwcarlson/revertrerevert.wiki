@@ -1,3 +1,8 @@
+# Reverts and re-reverts
+
+> [!NOTE]
+> You can view the full commit history [here](https://github.com/chadwcarlson/revertrerevert/commits/master/).
+
 Here's a simple demonstration for what we've seen in our documentation.
 
 - The public docs are in state X
@@ -98,4 +103,92 @@ gitGraph
     branch simplified-rel
     checkout simplified-rel
     commit id:"cdc9441 - simplied rels."
+```
+
+So we have
+
+- The pull request [PR #1](https://github.com/chadwcarlson/revertrerevert/pull/1)
+- Containing [one commit](https://github.com/chadwcarlson/revertrerevert/pull/1/commits), [cdc9441](https://github.com/chadwcarlson/revertrerevert/pull/1/commits/cdc94416c007a8864419dbfd07570b6ce47fbb25)
+- Changing [two files](https://github.com/chadwcarlson/revertrerevert/pull/1/files)
+
+Then with a merge:
+
+```mermaid
+%%{init: { 'logLevel': 'debug', 'theme': 'default', 'gitGraph': {'showBranches': true, 'showCommitLabel':true,'mainBranchName': 'master'}} }%%
+gitGraph
+    commit id: "2f5eb33"
+    commit id: "125da84"
+    branch simplified-rel
+    checkout simplified-rel
+    commit id:"cdc9441 - simplied rels."
+    checkout master
+    merge simplified-rel id: "1c7a967 - Merge pull request #1"
+```
+
+```bash
+$ git checkout master
+$ git pull origin master
+$ git log
+commit 1c7a967c4a1fd5abc435cb6087c7769f315f0afd (HEAD -> master, origin/master, origin/HEAD)
+Merge: 125da84 cdc9441
+Author: Chad Carlson <chadwcarlson@users.noreply.github.com>
+Date:   Fri Jan 5 12:08:15 2024 -0500
+
+    Merge pull request #1 from chadwcarlson/simplified-rel
+    
+    Update to use simplified rels
+
+commit cdc94416c007a8864419dbfd07570b6ce47fbb25 (origin/simplified-rel)
+Author: chadcarlson <chad.carlson@platform.sh>
+Date:   Fri Jan 5 11:54:48 2024 -0500
+
+    simplied rels.
+
+commit 125da84d968cfb8038ab45679821a4296b6f05a1
+Author: chadcarlson <chad.carlson@platform.sh>
+Date:   Fri Jan 5 11:13:08 2024 -0500
+
+    add explicit rel def.
+
+commit 2f5eb331b5f450589860d4efd20dbfc5ae8b95b4
+Author: Chad Carlson <chadwcarlson@users.noreply.github.com>
+Date:   Fri Jan 5 11:04:31 2024 -0500
+```
+
+Notice that the [merge commit `1c7a967`](https://github.com/chadwcarlson/revertrerevert/commit/1c7a967c4a1fd5abc435cb6087c7769f315f0afd) has two parents: the previous commit `125da84` _and_ `cdc9441`, what was added in the PR. 
+
+This is the default behavior for Git, but as GitHub shows on accepting/merging a PR, not the only option:
+
+![](https://private-user-images.githubusercontent.com/5473659/294565056-5ebc8c04-10b6-45ed-a4b3-e4c51f990a9f.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MDQ0NzU1MTYsIm5iZiI6MTcwNDQ3NTIxNiwicGF0aCI6Ii81NDczNjU5LzI5NDU2NTA1Ni01ZWJjOGMwNC0xMGI2LTQ1ZWQtYTRiMy1lNGM1MWY5OTBhOWYucG5nP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI0MDEwNSUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNDAxMDVUMTcyMDE2WiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9MzA1OTU4MDc5NzhlY2Q2OWM3ZDM0MGFkMWZhZmY4MzMwZGIzNTQ0ODQzNDkzYjVmODEwOWMzNjRjMzc1MmNlNSZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmYWN0b3JfaWQ9MCZrZXlfaWQ9MCZyZXBvX2lkPTAifQ.vquAPo7FuF6GN3c1zogcMTbhGfihx1GeaaGcD7q3RUE)
+
+**Squash and merge:** If a PR contains 5 commits, the commit history would be rewritten such that the changes in those 5 commits would be combined into a single commit `XXXXXXX`. Then, instead of a merge commit attaching `XXXXXXX` to the base branch, `XXXXXXX` is added directly to the base branch. If we took a look at `git log` for `master`, the history would effectively look like
+
+```mermaid
+%%{init: { 'logLevel': 'debug', 'theme': 'default', 'gitGraph': {'showBranches': true, 'showCommitLabel':true,'mainBranchName': 'master'}} }%%
+gitGraph
+    commit id: "2f5eb33"
+    commit id: "125da84"
+    commit id:"XXXXXXX - squash commit."
+```
+
+Instead of
+
+```mermaid
+%%{init: { 'logLevel': 'debug', 'theme': 'default', 'gitGraph': {'showBranches': true, 'showCommitLabel':true,'mainBranchName': 'master'}} }%%
+gitGraph
+    commit id: "2f5eb33"
+    commit id: "125da84"
+    commit id:"cdc9441 - simplied rels."
+    commit id: "1c7a967 - Merge pull request #1"
+```
+
+**Rebase and merge** is similar, just without the squash. So if our PR contained `cdc9441` and another commit `YYYYYY`, after the merge we'd get.
+
+```mermaid
+%%{init: { 'logLevel': 'debug', 'theme': 'default', 'gitGraph': {'showBranches': true, 'showCommitLabel':true,'mainBranchName': 'master'}} }%%
+gitGraph
+    commit id: "2f5eb33"
+    commit id: "125da84"
+    commit id:"cdc9441 - simplied rels."
+    commit id: "YYYYYY - typo change prior to merge"
 ```
