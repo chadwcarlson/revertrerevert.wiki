@@ -170,6 +170,7 @@ gitGraph
     commit id: "2f5eb33"
     commit id: "125da84"
     commit id:"XXXXXXX - squash commit."
+    commit id: "1c7a967 - Merge pull request #1"
 ```
 
 Instead of
@@ -180,6 +181,7 @@ gitGraph
     commit id: "2f5eb33"
     commit id: "125da84"
     commit id:"cdc9441 - simplied rels."
+    commit id: "YYYYYY - typo change prior to merge"
     commit id: "1c7a967 - Merge pull request #1"
 ```
 
