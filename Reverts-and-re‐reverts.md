@@ -254,4 +254,6 @@ The result is:
 - With a single commit that reverts our just merged revert commit (https://github.com/chadwcarlson/revertrerevert/pull/7/files)
 - All of which is identical to the original PR (https://github.com/chadwcarlson/revertrerevert/pull/1)
 
-We can hold onto this PR until we're ready to make explicit relationships live again.
+We can hold onto this PR until we're ready to make explicit relationships changes live again.
+
+## Example 1: The White Labels Strike Back!
