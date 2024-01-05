@@ -223,7 +223,7 @@ Since we used a merge commit strategy and only included one commit in that PR, t
 
 PRs 4, 5, 6 are equivalent. Let's merge [PR#6](https://github.com/chadwcarlson/revertrerevert/pull/6) (which will be our most common strategy in most cases) and close the rest. On my side, at least, GitHub recommends the **Rebase and merge** strategy to merge PR6.
 
-Running `git log` from a fresh pull of `master` shows:
+Running `git log` from a fresh pull of `master` shows the following commit history:
 
 ```mermaid
 %%{init: { 'logLevel': 'debug', 'theme': 'default', 'gitGraph': {'showBranches': true, 'showCommitLabel':true,'mainBranchName': 'master'}} }%%
@@ -236,3 +236,22 @@ gitGraph
     commit id: "2d26773 - Revert 'Merge pull request #1'..."
 ```
 
+## Reverting the revert
+
+Now we can use everything we've already done to create a PR that reverts our revert.
+
+```bash
+$ git checkout master
+$ git pull origin master
+$ git checkout -b revert-revert
+$ git revert -m 1 2d26773
+$ git push origin revert-revert
+```
+
+The result is:
+
+- A PR now opened (https://github.com/chadwcarlson/revertrerevert/pull/7)
+- With a single commit that reverts our just merged revert commit (https://github.com/chadwcarlson/revertrerevert/pull/7/files)
+- All of which is identical to the original PR (https://github.com/chadwcarlson/revertrerevert/pull/1)
+
+We can hold onto this PR until we're ready to make explicit relationships live again.
