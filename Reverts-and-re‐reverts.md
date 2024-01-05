@@ -257,3 +257,23 @@ The result is:
 We can hold onto this PR until we're ready to make explicit relationships changes live again.
 
 ## Example 1: The White Labels Strike Back!
+
+You shared an example where:
+
+- I opened a PR that vendorized our configuration examples (https://github.com/platformsh/platformsh-docs/pull/3360)
+- Thomas opened a follow-up PR that reverted my changes (https://github.com/platformsh/platformsh-docs/pull/3370)
+- Thomas followed up again with another PR that reverted his revert (https://github.com/platformsh/platformsh-docs/pull/3371) to re-introduce the vendor configuration changes
+
+From what we've gone through so far
+
+- My PR introduced the merge commit [`83a02bd`](https://github.com/platformsh/platformsh-docs/commit/83a02bdcd046f4a140a4197b5a9a706f2e447407)
+- Thomas forked `platformsh-docs` in his namespace `thomasdiluccio`, created the branch `revert-3360`, reverted `83a02bd` and pushed to create the PR (`git checkout -b revert-3360 && git revert -m 1 83a02bd`). This merged PR resulted in the merge commit [`978dbff`](https://github.com/platformsh/platformsh-docs/commit/978dbfff6e988529966a949fbf9ca9f07322e125).
+- Thomas, still from his fork, created the branch `rework-3360`, reverted his `978dbff` and pushed to create the PR (`git checkout -b rework-3360 && git revert -m 1 978dbff`). This resulted in the final PR, which was at some point merged to re-introduce the vendorized configuration.
+
+## Example 2: Reverting simplified relationships
+
+Ori's current example is only slightly different. That is, he's creating a revert-revert PR and the revert PR at the same time before the revert PR is merged.
+
+- You opened [#3560](https://github.com/platformsh/platformsh-docs/pull/3590) to document simplified relationships
+- Ori opened [#3664](https://github.com/platformsh/platformsh-docs/pull/3664) to revert that PR.
+- Ori simultaneously opened [#3665](https://github.com/platformsh/platformsh-docs/pull/3665) to revert #3664 even before its been merged. 
