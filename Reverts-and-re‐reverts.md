@@ -1,5 +1,3 @@
-# Reverts and re-reverts
-
 > [!NOTE]
 > You can view the full commit history [here](https://github.com/chadwcarlson/revertrerevert/commits/master/).
 
