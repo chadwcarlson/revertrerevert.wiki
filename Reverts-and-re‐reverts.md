@@ -212,7 +212,7 @@ So even though we get a new commit hash for the merge ([85c218b](https://github.
 In GitHub I can go to [PR#1](https://github.com/chadwcarlson/revertrerevert/pull/1) and click the **Revert** button on my merge commit activity (`chadwcarlson merged commit 1c7a967 into master 29 minutes ago`). This will:
 
 - Create [PR#4](https://github.com/chadwcarlson/revertrerevert/pull/4)
-- Containing one commit [[566fc73](https://github.com/chadwcarlson/revertrerevert/pull/4/commits/566fc73bbc1ab1c924c6ce7a022b3131629a50d9)](https://github.com/chadwcarlson/revertrerevert/pull/4/commits/566fc73bbc1ab1c924c6ce7a022b3131629a50d9)
+- Containing one commit [566fc73](https://github.com/chadwcarlson/revertrerevert/pull/4/commits/566fc73bbc1ab1c924c6ce7a022b3131629a50d9)
 
 We can replicate this locally in two ways. Either by:
 
@@ -220,4 +220,19 @@ We can replicate this locally in two ways. Either by:
 - reverting the merge commit that attached ^that commit to `master` - https://github.com/chadwcarlson/revertrerevert/pull/6
 
 Since we used a merge commit strategy and only included one commit in that PR, the resulting PRs are equivalent. This may not be the case for all merge strategies, however. 
+
+PRs 4, 5, 6 are equivalent. Let's merge [PR#6](https://github.com/chadwcarlson/revertrerevert/pull/6) (which will be our most common strategy in most cases) and close the rest. On my side, at least, GitHub recommends the **Rebase and merge** strategy to merge PR6.
+
+Running `git log` from a fresh pull of `master` shows:
+
+```mermaid
+%%{init: { 'logLevel': 'debug', 'theme': 'default', 'gitGraph': {'showBranches': true, 'showCommitLabel':true,'mainBranchName': 'master'}} }%%
+gitGraph
+    commit id: "2f5eb33"
+    commit id: "125da84"
+    commit id:"cdc9441 - simplified rels."
+    commit id: "1c7a967 - Merge pull request #1"
+    commit id: "85c218b - Update README.md"
+    commit id: "2d26773 - Revert 'Merge pull request #1'..."
+```
 
