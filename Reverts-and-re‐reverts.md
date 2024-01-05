@@ -190,3 +190,6 @@ gitGraph
     commit id:"cdc9441 - simplied rels."
     commit id: "YYYYYY - typo change prior to merge"
 ```
+
+This is just an aside, but important depending on how you merge a PR and how it needs to be reverted. Namely, reverting a merge commit and squash and merge strategy is a bit simpler than the rebase and merge if a PR contains many commits.
+
