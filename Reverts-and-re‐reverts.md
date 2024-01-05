@@ -193,3 +193,10 @@ gitGraph
 
 This is just an aside, but important depending on how you merge a PR and how it needs to be reverted. Namely, reverting a merge commit and squash and merge strategy is a bit simpler than the rebase and merge if a PR contains many commits.
 
+## Revert
+
+In GitHub I can go to [PR#1](https://github.com/chadwcarlson/revertrerevert/pull/1) and click the **Revert** button on my merge commit activity (`chadwcarlson merged commit 1c7a967 into master 29 minutes ago`). This will:
+
+- Create [PR#3](https://github.com/chadwcarlson/revertrerevert/pull/3)
+- Containing one commit [295558b](https://github.com/chadwcarlson/revertrerevert/pull/3/commits/295558b44242f3178981dbab97fad20cfb727b08)
+
