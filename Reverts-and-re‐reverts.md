@@ -200,17 +200,24 @@ As an example (say that after PR#1 is merged, we merge [PR#2](https://github.com
 gitGraph
     commit id: "2f5eb33"
     commit id: "125da84"
-    commit id:"cdc9441 - simplied rels."
+    commit id:"cdc9441 - simplified rels."
     commit id: "1c7a967 - Merge pull request #1"
     commit id: "85c218b - Update README.md"
 ```
 
-So even though we get a new commit hash for the merge ([85c218b](https://github.com/chadwcarlson/revertrerevert/commit/85c218b0d72ca42ca81e8d5e3d2b002313f5cdb2)), it only has one parent and does not appear the same was as the separate merge commit `1c7a967` did. There is only one commit for this merge, not two.
+So even though we get a new commit hash for the merge ([85c218b](https://github.com/chadwcarlson/revertrerevert/commit/85c218b0d72ca42ca81e8d5e3d2b002313f5cdb2)), it only has one parent and does not appear the same was as the separate merge commit `1c7a967` did. There is only one commit for this merge, not two. (You can verify this history with `git pull origin master` and `git log`).
 
 ## Revert
 
 In GitHub I can go to [PR#1](https://github.com/chadwcarlson/revertrerevert/pull/1) and click the **Revert** button on my merge commit activity (`chadwcarlson merged commit 1c7a967 into master 29 minutes ago`). This will:
 
-- Create [PR#3](https://github.com/chadwcarlson/revertrerevert/pull/3)
-- Containing one commit [295558b](https://github.com/chadwcarlson/revertrerevert/pull/3/commits/295558b44242f3178981dbab97fad20cfb727b08)
+- Create [PR#4](https://github.com/chadwcarlson/revertrerevert/pull/4)
+- Containing one commit [[566fc73](https://github.com/chadwcarlson/revertrerevert/pull/4/commits/566fc73bbc1ab1c924c6ce7a022b3131629a50d9)](https://github.com/chadwcarlson/revertrerevert/pull/4/commits/566fc73bbc1ab1c924c6ce7a022b3131629a50d9)
+
+We can replicate this locally in two ways. Either by:
+
+- reverting the commit containing the changes to the files - https://github.com/chadwcarlson/revertrerevert/pull/5
+- reverting the merge commit that attached ^that commit to `master` - https://github.com/chadwcarlson/revertrerevert/pull/6
+
+Since we used a merge commit strategy and only included one commit in that PR, the resulting PRs are equivalent. This may not be the case for all merge strategies, however. 
 
