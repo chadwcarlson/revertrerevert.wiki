@@ -193,6 +193,20 @@ gitGraph
 
 This is just an aside, but important depending on how you merge a PR and how it needs to be reverted. Namely, reverting a merge commit and squash and merge strategy is a bit simpler than the rebase and merge if a PR contains many commits.
 
+As an example (say that after PR#1 is merged, we merge [PR#2](https://github.com/chadwcarlson/revertrerevert/pull/2)) using the rebase merge option, our history (`git log` on `master`) becomes:
+
+```mermaid
+%%{init: { 'logLevel': 'debug', 'theme': 'default', 'gitGraph': {'showBranches': true, 'showCommitLabel':true,'mainBranchName': 'master'}} }%%
+gitGraph
+    commit id: "2f5eb33"
+    commit id: "125da84"
+    commit id:"cdc9441 - simplied rels."
+    commit id: "1c7a967 - Merge pull request #1"
+    commit id: "85c218b - Update README.md"
+```
+
+So even though we get a new commit hash for the merge ([85c218b](https://github.com/chadwcarlson/revertrerevert/commit/85c218b0d72ca42ca81e8d5e3d2b002313f5cdb2)), it only has one parent and does not appear the same was as the separate merge commit `1c7a967` did. There is only one commit for this merge, not two.
+
 ## Revert
 
 In GitHub I can go to [PR#1](https://github.com/chadwcarlson/revertrerevert/pull/1) and click the **Revert** button on my merge commit activity (`chadwcarlson merged commit 1c7a967 into master 29 minutes ago`). This will:
